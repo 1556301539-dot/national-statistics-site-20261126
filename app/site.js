@@ -1,6 +1,7 @@
-// Site behaviour for The Iceland Ledger. Four small jobs, nothing else:
-// the mobile menu, the region comparison table, and the year switches
-// (economy 2019/2024, people 2015/2024, overview decade 2015/2024).
+// Site behaviour for The Iceland Ledger. Five small jobs, nothing else:
+// the mobile menu, the region comparison table, the Iceland outline map
+// that feeds the comparison, and the year switches (economy 2019/2024,
+// people 2015/2024, overview decade 2015/2024).
 import { REGIONS, ECONOMY_YEARS, PEOPLE_YEARS, DECADE } from "./data.js";
 
 function fmt(n) {
@@ -21,6 +22,7 @@ if (menubtn && nav) {
 const selA = document.getElementById("region-a");
 const selB = document.getElementById("region-b");
 const cmp = document.getElementById("compare-out");
+const mapStatus = document.getElementById("map-status");
 if (selA && selB && cmp) {
   for (const r of REGIONS) {
     for (const sel of [selA, selB]) {
@@ -33,6 +35,17 @@ if (selA && selB && cmp) {
   selA.value = "capital";
   selB.value = "northeast";
   const total = REGIONS.reduce((s, r) => s + r.pop, 0);
+  function paintMap() {
+    for (const dot of document.querySelectorAll(".mapdot")) {
+      dot.classList.toggle("sel-a", dot.dataset.region === selA.value);
+      dot.classList.toggle("sel-b", dot.dataset.region === selB.value);
+    }
+    if (mapStatus) {
+      const a = REGIONS.find((r) => r.id === selA.value);
+      const b = REGIONS.find((r) => r.id === selB.value);
+      mapStatus.textContent = "Comparing " + a.name + " (orange) with " + b.name + " (blue). Tap any other dot to swap it in.";
+    }
+  }
   function renderCompare() {
     const a = REGIONS.find((r) => r.id === selA.value);
     const b = REGIONS.find((r) => r.id === selB.value);
@@ -42,7 +55,6 @@ if (selA && selB && cmp) {
       ["Area", fmt(a.area) + " km²", fmt(b.area) + " km²"],
       ["People per km²", (a.pop / a.area).toFixed(1), (b.pop / b.area).toFixed(1)],
       ["Largest town", a.town + " (" + fmt(a.townPop) + ")", b.town + " (" + fmt(b.townPop) + ")"],
-      ["Known for", a.note, b.note],
     ];
     cmp.innerHTML =
       '<table class="ledger"><caption>Side by side — Statistics Iceland, 2024</caption>' +
@@ -50,9 +62,28 @@ if (selA && selB && cmp) {
       rows.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>").join("") +
       "</tbody></table>" +
       '<p class="source">Source: Statistics Iceland, population and area by region, 1 January 2024. Town populations are 2024 estimates.</p>';
+    paintMap();
   }
   selA.addEventListener("change", renderCompare);
   selB.addEventListener("change", renderCompare);
+  // Tapping a map dot compares it: the first tap picks the left column,
+  // the next tap a different region picks the right column, then it
+  // alternates — the left column is replaced on the third tap.
+  let nextSlot = "a";
+  for (const dot of document.querySelectorAll(".mapdot")) {
+    dot.addEventListener("click", () => {
+      const id = dot.dataset.region;
+      if (id === selA.value || id === selB.value) return;
+      if (nextSlot === "a") {
+        selA.value = id;
+        nextSlot = "b";
+      } else {
+        selB.value = id;
+        nextSlot = "a";
+      }
+      renderCompare();
+    });
+  }
   renderCompare();
 }
 

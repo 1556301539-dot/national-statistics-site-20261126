@@ -11,8 +11,8 @@
 <header class="masthead">
   <div class="wrap">
     <h1>The Iceland Ledger</h1>
-    <p class="tagline">Every figure that runs a volcanic island — people, energy, fish, visitors, weather — counted, sourced, and dated.</p>
-    <p class="dateline"><b>Figures to 2024.</b> Sources: Statistics Iceland · World Bank · IMF · Eurostat · Orkustofnun · Icelandic Tourist Board · Icelandic Met Office. Updated 28 November 2026.</p>
+    <p class="tagline">People, energy, fish, visitors, weather — counted, sourced, dated.</p>
+    <p class="dateline"><b>Figures to 2024.</b> Statistics Iceland · World Bank · IMF · Eurostat · Orkustofnun · Tourist Board · Met Office · Updated 28 Nov 2026.</p>
   </div>
 </header>
 <nav class="nav" aria-label="Sections">
@@ -31,9 +31,9 @@
 </nav>
 <main>
   <div class="wrap">
-    <p class="lede">Three things pay for Iceland: fish, aluminium, and visitors. In 2024 the economy shrank a little, prices ran hot, and yet visitors came back past their pre-pandemic level and spent more than ever. Use the switch below to compare 2024 with 2019, the last full year before the pandemic.</p>
+    <p class="lede">Three things pay for Iceland: fish, aluminium, and visitors. In 2024 the economy shrank a little, prices ran hot, and visitors came back past their pre-pandemic level. Use the switch below to compare 2024 with 2019, the last full year before the pandemic.</p>
 
-    <div class="tool">
+    <div class="tool" id="economy-tool">
       <span class="seg" data-switch="economy" role="group" aria-label="Choose year">
         <button type="button" data-year="2019" aria-pressed="false">2019</button>
         <button type="button" data-year="2024" aria-pressed="true">2024</button>
@@ -54,24 +54,24 @@
       <p class="source">Sources: IMF (GDP), Statistics Iceland (unemployment, inflation), Icelandic Tourist Board (visitors).</p>
     </div>
 
-    <div class="chart">
+    <div class="chart" id="gdp5-chart">
       <h3>GDP: five years, current dollars</h3>
-      <svg viewBox="0 0 640 280" role="img" aria-label="Bar chart: Iceland GDP in billions of dollars, 2020 21.7, 2021 25.6, 2022 29.2, 2023 31.7, 2024 33.3">
-        <line x1="30" y1="230" x2="620" y2="230" stroke="#b9beb0" stroke-width="1"/>
+      <svg viewBox="0 0 640 240" role="img" aria-label="Bar chart: Iceland GDP in billions of dollars, 2020 21.7, 2021 25.6, 2022 29.2, 2023 31.7, 2024 33.3">
+        <line x1="30" y1="195" x2="620" y2="195" stroke="#b9beb0" stroke-width="1"/>
         <g fill="#486b38">
-          <rect x="40" y="100" width="72" height="130"/><rect x="160" y="76" width="72" height="154"/>
-          <rect x="280" y="55" width="72" height="175"/><rect x="400" y="40" width="72" height="190"/>
-          <rect x="520" y="30" width="72" height="200" fill="#c75b2b"/>
+          <rect x="40" y="91" width="72" height="104"/><rect x="160" y="72" width="72" height="123"/>
+          <rect x="280" y="55" width="72" height="140"/><rect x="400" y="43" width="72" height="152"/>
+          <rect x="520" y="35" width="72" height="160" fill="#c75b2b"/>
         </g>
         <g class="bar-value" text-anchor="middle">
-          <text x="76" y="90">$21.7</text><text x="196" y="66">$25.6</text><text x="316" y="45">$29.2</text>
-          <text x="436" y="30">$31.7</text><text x="556" y="20">$33.3</text>
+          <text x="76" y="83">$21.7</text><text x="196" y="64">$25.6</text><text x="316" y="47">$29.2</text>
+          <text x="436" y="35">$31.7</text><text x="556" y="27">$33.3</text>
         </g>
         <g class="axis" text-anchor="middle">
-          <text x="76" y="250">2020</text><text x="196" y="250">2021</text><text x="316" y="250">2022</text>
-          <text x="436" y="250">2023</text><text x="556" y="250">2024</text>
+          <text x="76" y="215">2020</text><text x="196" y="215">2021</text><text x="316" y="215">2022</text>
+          <text x="436" y="215">2023</text><text x="556" y="215">2024</text>
         </g>
-        <text class="axis" x="30" y="20">Billion US dollars, current prices</text>
+        <text class="axis" x="30" y="16">Billion US dollars, current prices</text>
       </svg>
       <p class="chart-src">Source: IMF World Economic Outlook, 2020–2024. Real GDP growth in 2024 was −1.0%.</p>
     </div>

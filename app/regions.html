@@ -11,8 +11,8 @@
 <header class="masthead">
   <div class="wrap">
     <h1>The Iceland Ledger</h1>
-    <p class="tagline">Every figure that runs a volcanic island — people, energy, fish, visitors, weather — counted, sourced, and dated.</p>
-    <p class="dateline"><b>Figures to 2024.</b> Sources: Statistics Iceland · World Bank · IMF · Eurostat · Orkustofnun · Icelandic Tourist Board · Icelandic Met Office. Updated 28 November 2026.</p>
+    <p class="tagline">People, energy, fish, visitors, weather — counted, sourced, dated.</p>
+    <p class="dateline"><b>Figures to 2024.</b> Statistics Iceland · World Bank · IMF · Eurostat · Orkustofnun · Tourist Board · Met Office · Updated 28 Nov 2026.</p>
   </div>
 </header>
 <nav class="nav" aria-label="Sections">
@@ -31,9 +31,36 @@
 </nav>
 <main>
   <div class="wrap">
-    <p class="lede">For statistics Iceland is cut into eight regions — a division fixed in its current form in December 2020. One of them holds nearly two-thirds of the country. Two of them hold about 7,000 people each. The bars below are the whole country, region by region.</p>
+    <p class="lede">For statistics Iceland is cut into eight regions — a division fixed in its current form in December 2020. One holds nearly two-thirds of the country; two hold about 7,000 people each.</p>
 
-    <h2>The country, region by region</h2>
+    <div class="chart" id="map-card">
+      <h3>Where the regions sit</h3>
+      <p>Simplified outline, not to scale. Tap a dot: the first tap picks the left column below, the next tap the right one.</p>
+      <svg class="icemap" viewBox="0 0 960 340" role="img" aria-label="Simplified outline map of Iceland with a dot for each of its eight regions">
+        <path class="coast" d="M70,60 L110,35 L160,45 L175,75 L205,70 L230,95 L260,70 L320,55 L380,70 L450,55 L520,70 L590,55 L660,70 L720,60 L790,75 L850,95 L890,130 L905,170 L880,215 L845,250 L780,280 L700,295 L600,285 L500,300 L400,290 L300,300 L220,285 L170,270 L150,250 L135,230 L150,205 L120,180 L95,150 L75,110 Z"/>
+        <g class="mapdot" data-region="westfjords" tabindex="0" role="button" aria-label="Compare Westfjords"><circle cx="130" cy="65" r="9"/><text x="143" y="69">Westfjords</text></g>
+        <g class="mapdot" data-region="northwest" tabindex="0" role="button" aria-label="Compare Northwestern Region"><circle cx="330" cy="75" r="9"/><text x="343" y="79">Northwestern</text></g>
+        <g class="mapdot" data-region="northeast" tabindex="0" role="button" aria-label="Compare Northeastern Region"><circle cx="620" cy="75" r="9"/><text x="633" y="79">Northeastern</text></g>
+        <g class="mapdot" data-region="east" tabindex="0" role="button" aria-label="Compare Eastern Region"><circle cx="840" cy="160" r="9"/><text x="827" y="164" text-anchor="end">Eastern</text></g>
+        <g class="mapdot" data-region="south" tabindex="0" role="button" aria-label="Compare Southern Region"><circle cx="520" cy="285" r="9"/><text x="533" y="289">Southern</text></g>
+        <g class="mapdot" data-region="capital" tabindex="0" role="button" aria-label="Compare Capital Region"><circle cx="210" cy="265" r="9"/><text x="223" y="269">Capital Region</text></g>
+        <g class="mapdot" data-region="southpen" tabindex="0" role="button" aria-label="Compare Southern Peninsula"><circle cx="155" cy="255" r="9"/><text x="142" y="259" text-anchor="end">S. Peninsula</text></g>
+        <g class="mapdot" data-region="west" tabindex="0" role="button" aria-label="Compare Western Region"><circle cx="150" cy="220" r="9"/><text x="163" y="224">Western</text></g>
+      </svg>
+      <p class="mapkey"><span class="sw a"></span>first region<span class="sw b"></span>second region</p>
+      <p class="chart-src" id="map-status">Comparing Capital Region (orange) with Northeastern Region (blue).</p>
+    </div>
+
+    <h2>Compare any two regions</h2>
+    <p>Pick two regions and the ledger sets them side by side.</p>
+    <div class="tool" id="compare-tool">
+      <label for="region-a">First region</label>
+      <select id="region-a"></select>
+      <label for="region-b">Second region</label>
+      <select id="region-b"></select>
+      <div id="compare-out"></div>
+    </div>
+
     <div class="chart">
       <h3>Population by region, 1 January 2024</h3>
       <p>One bar per region. Length is people, not land — the Southern Region is the largest by area and fourth by people.</p>
@@ -82,16 +109,6 @@
         </g>
       </svg>
       <p class="chart-src">Source: Statistics Iceland, population and area by region, 1 January 2024. Shares computed from those figures; people shares use the regional total of 383,726.</p>
-    </div>
-
-    <h2>Compare any two regions</h2>
-    <p>Pick two regions and the ledger sets them side by side — population, area, density, largest town, and what each is known for.</p>
-    <div class="tool">
-      <label for="region-a">First region</label>
-      <select id="region-a"></select>
-      <label for="region-b">Second region</label>
-      <select id="region-b"></select>
-      <div id="compare-out"></div>
     </div>
 
     <h2>The eight regions</h2>

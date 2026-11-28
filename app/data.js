@@ -48,7 +48,7 @@ export const PEOPLE_YEARS = {
 // Orkustofnun (electricity generation).
 export const DECADE = {
   2015: {
-    pop: "329,100", gdp: "$17.5 bn", gdppc: "$52,967", fertility: "1.80",
+    pop: "329,100", gdp: "$17.4 bn", gdppc: "$52,967", fertility: "1.80",
     lew: "83.6 yrs", visitors: "1,289,140", elec: "18,799 GWh",
     note: "The boom was just starting: visitors had just passed one million a year.",
   },

@@ -1,7 +1,9 @@
-/* The Iceland Ledger — "Basalt & Moss" theme.
+/* The Iceland Ledger — "Basalt & Moss" theme, v4.
    Paper: pale moss-grey. Ink: basalt. One bold accent only: ember,
    spent on the hero figure and the section ticks. Display type is
-   Georgia (system serif, ledger character); body is the system sans. */
+   Georgia (system serif, ledger character); body is the system sans.
+   v4 changes: a one-line reader guide, and styles for the Regions
+   page's hand-drawn Iceland outline map with clickable region dots. */
 
 :root {
   --paper: #f3f5f1;
@@ -40,13 +42,13 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 .masthead {
   background: var(--ink);
   color: #f3f5f1;
-  padding: 26px 0 22px;
+  padding: 14px 0 12px;
 }
-.masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; }
+.masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
 .masthead h1 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 38px;
+  font-size: 34px;
   line-height: 1.05;
   margin: 0;
   letter-spacing: 0.01em;
@@ -57,11 +59,11 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   max-width: 520px;
 }
 .masthead .dateline {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   font-size: 13px;
   color: #9aa392;
   border-top: 1px solid #3a3f38;
-  padding-top: 10px;
+  padding-top: 6px;
   width: 100%;
 }
 .masthead .dateline b { color: #e8e9e2; font-weight: 600; }
@@ -104,14 +106,24 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   color: var(--ink);
 }
 
+/* One line of visitor guidance, directly under the nav. */
+.guide {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 0;
+  margin: 0 0 4px;
+}
+.guide b { color: var(--ink); }
+
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-main .wrap { padding-top: 28px; padding-bottom: 40px; }
+main .wrap { padding-top: 16px; padding-bottom: 40px; }
 
 h2 {
   font-family: var(--serif);
   font-size: 25px;
   line-height: 1.2;
-  margin: 34px 0 6px;
+  margin: 28px 0 6px;
   padding-left: 16px;
   border-left: 8px solid var(--ember);
 }
@@ -122,7 +134,7 @@ h3 {
 }
 p { margin: 8px 0; max-width: 72ch; }
 .lede { font-size: 18px; color: var(--ink-soft); max-width: 68ch; }
-.small { font-size: 13px; color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); margin: 6px 0; }
 
 /* Hero: three ledger figures. Ember spent once, on the first number. */
 .hero {
@@ -131,17 +143,17 @@ p { margin: 8px 0; max-width: 72ch; }
   gap: 0;
   border: 1px solid var(--rule-strong);
   background: var(--card);
-  margin: 22px 0 8px;
+  margin: 12px 0 8px;
 }
 .hero figure {
   margin: 0;
-  padding: 20px 22px 16px;
+  padding: 12px 22px 10px;
   border-left: 1px solid var(--rule);
 }
 .hero figure:first-child { border-left: 0; }
 .hero .num {
   font-family: var(--serif);
-  font-size: 46px;
+  font-size: 40px;
   line-height: 1;
   font-weight: 700;
   display: block;
@@ -168,7 +180,7 @@ table.ledger caption {
 }
 table.ledger th, table.ledger td {
   border: 1px solid var(--rule);
-  padding: 9px 12px;
+  padding: 7px 12px;
   text-align: left;
   vertical-align: top;
   font-size: 15px;
@@ -192,12 +204,13 @@ table.ledger tr.total td { font-weight: 700; background: #f0f2ec; }
 .chart {
   background: var(--card);
   border: 1px solid var(--rule-strong);
-  padding: 18px 20px 12px;
-  margin: 16px 0;
+  padding: 14px 18px 10px;
+  margin: 14px 0;
 }
 .chart h3 { margin: 0 0 2px; }
 .chart .chart-src { font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
 .chart svg { display: block; width: 100%; height: auto; }
+.chart svg.icemap { height: 250px; }
 .chart .axis { font-size: 11px; fill: var(--muted); font-family: var(--sans); }
 .chart .bar-label { font-size: 12px; fill: var(--ink); font-family: var(--sans); }
 .chart .bar-value { font-size: 12px; fill: var(--ink); font-family: var(--serif); font-weight: 700; }
@@ -214,12 +227,25 @@ table.ledger tr.total td { font-weight: 700; background: #f0f2ec; }
 .regionbar .fill.hot { background: var(--ember); }
 .regionbar .val { text-align: right; font-family: var(--serif); font-weight: 700; }
 
+/* Iceland outline map: hand-drawn simplified coast, region dots. */
+.icemap { background: #eef1ea; border: 1px solid var(--rule); height: 250px; width: 100%; }
+.icemap .coast { fill: #dde3d4; stroke: var(--moss-deep); stroke-width: 2; }
+.icemap .mapdot { cursor: pointer; }
+.icemap .mapdot circle { fill: var(--moss); stroke: #fff; stroke-width: 2; }
+.icemap .mapdot text { font-size: 13px; font-weight: 600; fill: var(--ink); font-family: var(--sans); }
+.icemap .mapdot.sel-a circle { fill: var(--ember); }
+.icemap .mapdot.sel-b circle { fill: var(--glacier); }
+.mapkey { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
+.mapkey .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 10px; }
+.mapkey .sw.a { background: var(--ember); }
+.mapkey .sw.b { background: var(--glacier); }
+
 /* Tools: compare selects and year toggle. */
 .tool {
   background: var(--card);
   border: 1px solid var(--rule-strong);
-  padding: 16px 18px;
-  margin: 16px 0;
+  padding: 10px 16px;
+  margin: 14px 0;
 }
 .tool label { font-weight: 600; font-size: 14px; margin-right: 6px; }
 .tool select {
@@ -236,7 +262,7 @@ table.ledger tr.total td { font-weight: 700; background: #f0f2ec; }
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  padding: 7px 14px;
+  padding: 6px 14px;
   border: 0;
   background: #fff;
   color: var(--ink-soft);
@@ -281,6 +307,7 @@ table.ledger tr.total td { font-weight: 700; background: #f0f2ec; }
   .regionbar { grid-template-columns: 118px 1fr 62px; font-size: 13px; }
   .hero .num { font-size: 38px; }
   table.ledger td.num { font-size: 16px; }
+  .icemap .mapdot text { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
